@@ -130,3 +130,10 @@ def test_real_capture_device():
     f, _ = wait_frame(s, timeout=5)
     assert f.ndim == 3 and f.shape[0] >= 240
     s.close()
+
+
+def test_failed_stream_error_hides_credentials():
+    s = VideoSource()
+    assert not s.open_file("rtsp://admin:hunter2@127.0.0.1:1/none")
+    assert "hunter2" not in s.error and "hunter2" not in s.name
+    assert "***@127.0.0.1" in s.error

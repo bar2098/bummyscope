@@ -137,7 +137,7 @@ class VideoSource:
         if not is_url and Path(path).suffix.lower() in IMAGE_EXTS:
             img = cv2.imread(path, cv2.IMREAD_COLOR)
             if img is None:
-                self.error = f"cannot read {path}"
+                self.error = f"cannot read {self.name}"
                 return False
             self.kind = "image"
             self.frame_count = 1
@@ -145,7 +145,7 @@ class VideoSource:
             return True
         cap = open_file_capture(path)
         if not cap.isOpened():
-            self.error = f"cannot open {path}"
+            self.error = f"cannot open {self.name}"  # name is already redacted
             return False
         self._cap = cap
         self.kind = "file"
